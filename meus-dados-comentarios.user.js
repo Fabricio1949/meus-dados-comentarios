@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Meus dados nos comentários
 // @namespace    https://github.com/Fabricio1949/meus-dados-comentarios
-// @version      1.1
+// @version      1.2
 // @description  Preenche nome e e-mail em caixas de comentário, só nos sites que você ativar
 // @author       Fabricio1949
 // @homepageURL  https://github.com/Fabricio1949/meus-dados-comentarios
@@ -64,9 +64,19 @@
     return null;
   }
 
+  // Alguns formulários antigos põem a dica ("Nome:", "E-mail:") como valor do campo
+  function soDica(input) {
+    const v = input.value;
+    const onfocus = input.getAttribute('onfocus') || '';
+    if (onfocus.includes("'" + v + "'") || onfocus.includes('"' + v + '"')) return true;
+    return v === input.defaultValue && !v.includes('@') &&
+      /^(seu |digite |your |enter )?(nome|name|apelido|e-?mail)\b[^:]*:\s*\*?$/i.test(v);
+  }
+
   // Funciona também em sites feitos com React e parecidos
   function escrever(input, valor) {
-    if (!valor || input.value) return; // nunca apaga o que já está escrito
+    // nunca apaga o que já está escrito, nem mexe no campo que a pessoa está editando
+    if (!valor || (input.value && !soDica(input)) || document.activeElement === input) return;
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, valor);
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -148,11 +158,16 @@
   }
 
   // Sites que carregam os comentários depois (API do Blogger)
-  let espera;
+  // Não reinicia a espera: em páginas que mudam sem parar (anúncios, carrosséis),
+  // reiniciar faria a busca nunca rodar
+  let espera = null;
   new MutationObserver(() => {
-    clearTimeout(espera);
-    espera = setTimeout(procurar, 400);
+    if (espera) return;
+    espera = setTimeout(() => { espera = null; procurar(); }, 400);
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+
+  // Reserva: campos que aparecem só por CSS ou são limpos por outro script
+  setInterval(procurar, 1500);
 
   // Preenche de novo se o site limpar os campos depois de enviar
   document.addEventListener('focusin', procurar);

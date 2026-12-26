@@ -28,3 +28,17 @@ Instalando por esse link, o gerenciador passa a receber as atualizações novas 
 
 - Funciona também em caixas de comentário que carregam depois da página (ex.: comentários via API do Blogger) e em sites feitos com React e parecidos.
 - Se o site limpar os campos depois de enviar o comentário, ele preenche de novo quando você tocar na caixa.
+
+## Histórico de versões
+
+### 1.2
+
+Correções:
+
+- Formulários antigos que colocam a dica ("Nome:", "E-mail:") como valor do campo não eram preenchidos, porque o script entendia que o campo já estava preenchido e não mexia. Agora ele reconhece esse tipo de dica e substitui só a dica pelos seus dados, sem apagar texto de verdade.
+- O script não mexe mais no campo que você está editando no momento.
+- Em páginas que mudam sem parar (anúncios, carrosséis), a busca pela caixa de comentário podia nunca acontecer, porque cada mudança reiniciava a espera. Agora a busca roda no ritmo certo, com uma verificação periódica de reserva para campos que aparecem só por CSS ou são limpos por outro script da página.
+
+### 1.1
+
+- Primeira versão publicada.
