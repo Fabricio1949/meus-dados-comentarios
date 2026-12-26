@@ -1,6 +1,6 @@
 # Meus dados nos comentários
 
-Userscript que preenche automaticamente o **nome** e o **e-mail** nas caixas de comentário de sites que não têm login, mas pedem nome e e-mail toda vez que você vai comentar — muito comum em sites de anime não oficiais e em algumas páginas de notícia.
+Userscript que preenche automaticamente o **nome** e o **e-mail** nas caixas de comentário de sites que possuem um sistema de comentários bem simplista, sem cadastro de usuário, e pedem nome e e-mail toda vez que você vai comentar.
 
 ## Instalar
 
